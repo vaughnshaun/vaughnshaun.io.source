@@ -4,8 +4,15 @@
    ============================================================ */
 
 /* ----- CSS Reset (modern minimal) ----- */
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
 
 /* ----- Base Typography ----- */
 html {
@@ -26,7 +33,12 @@ body {
   font-feature-settings: "kern", "liga", "clig", "calt";
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0 0 1.45rem;
   color: inherit;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
@@ -35,22 +47,65 @@ h1, h2, h3, h4, h5, h6 {
   text-rendering: optimizeLegibility;
   line-height: 1.1;
 }
-h1 { font-size: 2.25rem; }
-h2 { font-size: 1.62671rem; }
-h3 { font-size: 1.38316rem; }
-h4 { font-size: 1rem; }
-h5 { font-size: 0.85028rem; }
-h6 { font-size: 0.78405rem; }
 
-p { margin: 0 0 1.45rem; }
-img { max-width: 100%; border-style: none; margin-bottom: 1.45rem; }
+h1 {
+  font-size: 2.25rem;
+}
 
-a { color: #2a7ae2; text-decoration: none; background-color: transparent; }
-a:hover { color: #111; text-decoration: underline; }
-a:visited { color: #1756a9; }
+h2 {
+  font-size: 1.62671rem;
+}
 
-ul, ol { margin: 0 0 1.45rem 1.45rem; list-style-position: outside; }
-li { margin-bottom: calc(1.45rem / 2); }
+h3 {
+  font-size: 1.38316rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+h5 {
+  font-size: 0.85028rem;
+}
+
+h6 {
+  font-size: 0.78405rem;
+}
+
+p {
+  margin: 0 0 1.45rem;
+}
+
+img {
+  max-width: 100%;
+  border-style: none;
+  margin-bottom: 1.45rem;
+}
+
+a {
+  color: #2a7ae2;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+a:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #1756a9;
+}
+
+ul,
+ol {
+  margin: 0 0 1.45rem 1.45rem;
+  list-style-position: outside;
+}
+
+li {
+  margin-bottom: calc(1.45rem / 2);
+}
 
 pre {
   margin: 0 0 1.45rem;
@@ -63,7 +118,9 @@ pre {
   padding: 1.45rem;
 }
 
-code, kbd, samp {
+code,
+kbd,
+samp {
   font-family: "SFMono-Regular", Consolas, "Roboto Mono", "Droid Sans Mono",
     "Liberation Mono", Menlo, Courier, monospace;
   font-size: 0.85rem;
@@ -71,7 +128,10 @@ code, kbd, samp {
   border-radius: 3px;
   padding: 0.2em 0;
 }
-pre code { background: none; }
+
+pre code {
+  background: none;
+}
 
 table {
   margin: 0 0 1.45rem;
@@ -80,8 +140,14 @@ table {
   border-collapse: collapse;
   width: 100%;
 }
-th { font-weight: bold; text-align: left; }
-td, th {
+
+th {
+  font-weight: bold;
+  text-align: left;
+}
+
+td,
+th {
   border-bottom: 1px solid hsla(0, 0%, 0%, 0.12);
   padding: 0.725rem 0.96667rem;
 }
@@ -93,12 +159,18 @@ hr {
   height: 1px;
 }
 
-blockquote { margin: 0 1.45rem 1.45rem; }
+blockquote {
+  margin: 0 1.45rem 1.45rem;
+}
 
-iframe { margin-bottom: 1.45rem; }
+iframe {
+  margin-bottom: 1.45rem;
+}
 
 @media only screen and (max-width: 480px) {
-  html { font-size: 100%; }
+  html {
+    font-size: 100%;
+  }
 }
 
 /* ----- Clearfix ----- */
@@ -168,10 +240,12 @@ iframe { margin-bottom: 1.45rem; }
   font-size: 24px;
   white-space: nowrap;
 }
+
 .site-title a {
   color: #424242;
   text-decoration: none;
 }
+
 .site-title a:visited {
   color: #424242;
 }
@@ -180,6 +254,8 @@ iframe { margin-bottom: 1.45rem; }
   display: flex;
   align-items: center;
   gap: 4px;
+  position: relative;
+  left: 40px;
 }
 
 .site-nav a,
@@ -193,6 +269,7 @@ iframe { margin-bottom: 1.45rem; }
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   font-weight: 700;
+  margin-right: 10px;
 }
 
 .site-nav a:hover,
@@ -221,23 +298,36 @@ iframe { margin-bottom: 1.45rem; }
   padding: 0 30px 0;
   font-size: 18px;
 }
+
 .footer-wrapper::after {
   content: "";
   display: table;
   clear: both;
 }
 
-.footer-columns { color: #828282; }
+.footer-columns {
+  color: #828282;
+}
 
-.footer-col { float: left; }
-.footer-col-left { width: auto; }
-.footer-col-right { float: right; width: auto; }
+.footer-col {
+  float: left;
+}
+
+.footer-col-left {
+  width: auto;
+}
+
+.footer-col-right {
+  float: right;
+  width: auto;
+}
 
 .contact-list,
 .social-media-list {
   list-style: none;
   margin-left: 0;
 }
+
 .contact-list li,
 .social-media-list li {
   margin-bottom: 0;
@@ -248,7 +338,9 @@ iframe { margin-bottom: 1.45rem; }
 }
 
 @media screen and (max-width: 800px) {
-  .footer-wrapper { padding: 0 15px; }
+  .footer-wrapper {
+    padding: 0 15px;
+  }
 }
 
 @media screen and (max-width: 600px) {
@@ -267,8 +359,11 @@ iframe { margin-bottom: 1.45rem; }
   background-image: url("/images/honeycombbackground.jpg");
   background-size: cover;
 }
+
 @media (max-width: 1200px) {
-  .mission { min-height: 400px; }
+  .mission {
+    min-height: 400px;
+  }
 }
 
 .mission-color {
@@ -290,6 +385,7 @@ iframe { margin-bottom: 1.45rem; }
   position: relative;
   z-index: 2;
 }
+
 @media (max-width: 800px) {
   .mission-statement-container {
     width: 100%;
@@ -323,7 +419,8 @@ iframe { margin-bottom: 1.45rem; }
   max-height: 450px;
   z-index: 1;
 }
-.mission-image-container > img {
+
+.mission-image-container>img {
   max-width: 550px;
   width: 100%;
 }
@@ -336,8 +433,11 @@ iframe { margin-bottom: 1.45rem; }
     position: absolute;
   }
 }
+
 @media (max-width: 800px) {
-  .mission-image-container { opacity: 0.15; }
+  .mission-image-container {
+    opacity: 0.15;
+  }
 }
 
 /* ----- Profile Section (replaces index.js ProfileContainer) ----- */
@@ -347,6 +447,7 @@ iframe { margin-bottom: 1.45rem; }
   padding: 10px;
   background: white;
 }
+
 .profile-container .fa-brands,
 .profile-container .fa-solid {
   color: #0f7bc1;
@@ -358,8 +459,11 @@ iframe { margin-bottom: 1.45rem; }
   padding-right: 10px;
   word-break: break-word;
 }
+
 @media (max-width: 800px) {
-  .profile-section { width: auto; }
+  .profile-section {
+    width: auto;
+  }
 }
 
 /* ----- Card (replaces Card.js) ----- */
@@ -369,6 +473,7 @@ iframe { margin-bottom: 1.45rem; }
   margin-bottom: 10px;
   line-height: 1.2;
 }
+
 .card::after {
   content: "";
   display: table;
@@ -384,6 +489,7 @@ iframe { margin-bottom: 1.45rem; }
   top: 10px;
   border: 1px solid lightgray;
 }
+
 .card-logo img {
   width: 100%;
   height: 100%;
@@ -398,6 +504,7 @@ iframe { margin-bottom: 1.45rem; }
   display: flex;
   align-items: center;
 }
+
 .card-logo-icon i {
   font-size: 5em;
 }
@@ -765,7 +872,7 @@ iframe { margin-bottom: 1.45rem; }
   gap: 16px;
 }
 
-.sinhala-install-grid > section {
+.sinhala-install-grid>section {
   padding: 20px;
   border: 1px solid #e8e1d5;
   border-radius: 12px;
@@ -868,12 +975,16 @@ iframe { margin-bottom: 1.45rem; }
   padding-bottom: 1rem;
   border-bottom: 1px solid #e1e1e1;
 }
+
 .post-summary h2 {
   margin-bottom: 0.5rem;
 }
+
 .post-summary h2 a {
   text-decoration: none;
 }
 
 /* Override h3 to match original */
-h3 { font-size: 24px; }
+h3 {
+  font-size: 24px;
+}
