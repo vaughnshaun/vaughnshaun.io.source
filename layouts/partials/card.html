@@ -1,0 +1,20 @@
+{{/* Card partial — accepts: .header, .meta, .description, .logo (image path), .icon (FA class), .link (.text, .url) */}}
+<div class="card">
+  <div class="card-logo{{ if .icon }} card-logo-icon{{ end }}"{{ if .icon }} style="border: none;"{{ end }}>
+    {{ if .icon }}
+      <i class="{{ .icon }}"></i>
+    {{ else if .logo }}
+      <img alt="{{ .header }} Logo" src="{{ .logo | relURL }}">
+    {{ end }}
+  </div>
+  <div class="card-content">
+    <div class="card-header">{{ .header }}</div>
+    {{ with .meta }}<div class="card-meta">{{ . }}</div>{{ end }}
+    <p class="card-description">
+      {{ .description }}
+      {{ with .link }}
+        <a target="_blank" rel="noopener noreferrer" href="{{ .url }}">{{ .text }}</a>
+      {{ end }}
+    </p>
+  </div>
+</div>

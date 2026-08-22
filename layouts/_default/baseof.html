@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <div class="site-body">
+    <div class="site-body-inner">
+      {{ partial "header.html" . }}
+      <main class="site-main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="site-footer">
+        {{ partial "footer.html" . }}
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var prevScrollPos = window.pageYOffset;
+      var header = document.getElementById("site-header");
+      window.addEventListener("scroll", function() {
+        var currentScrollPos = window.pageYOffset;
+        if (prevScrollPos > currentScrollPos) {
+          header.style.top = "0";
+        } else {
+          header.style.top = -header.clientHeight + "px";
+        }
+        prevScrollPos = currentScrollPos;
+      });
+    })();
+  </script>
+</body>
+</html>

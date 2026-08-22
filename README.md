@@ -1,97 +1,166 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's default starter
-</h1>
+# vaughnshaun.github.io — Source
 
-Kick off your project with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Personal portfolio and blog of Shaun Vaughn, built with [Hugo](https://gohugo.io/).
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+Live site: [https://vaughnshaun.github.io](https://vaughnshaun.github.io)
 
-## 🚀 Quick start
+---
 
-1.  **Create a Gatsby site.**
+## Architecture
 
-    Use the Gatsby CLI to create a new site, specifying the default starter.
+This is a Hugo static site with **no external theme dependencies**. All templates are custom and live in `layouts/`.
 
-    ```shell
-    # create a new Gatsby site using the default starter
-    gatsby new my-default-starter https://github.com/gatsbyjs/gatsby-starter-default
-    ```
+```
+.
+├── hugo.toml                  # Site configuration (title, metadata, social links)
+├── content/
+│   └── posts/                 # Blog posts (Markdown with YAML frontmatter)
+├── data/
+│   └── homepage.yaml          # Homepage content: bio, experience, skills
+├── layouts/
+│   ├── _default/
+│   │   ├── baseof.html        # Base HTML shell (head, header, footer, scripts)
+│   │   ├── list.html          # Post listing page
+│   │   └── single.html        # Individual blog post
+│   ├── index.html             # Homepage
+│   └── partials/
+│       ├── head.html          # <head> — SEO meta, Open Graph, Twitter Card
+│       ├── header.html        # Fixed site header with hide-on-scroll
+│       ├── footer.html        # Contact info and social links
+│       ├── card.html          # Reusable card component (experience/skills)
+│       └── mission.html       # Hero/bio section
+├── static/
+│   └── images/                # All static images
+├── assets/
+│   └── css/
+│       └── main.css           # All styles
+├── .github/
+│   └── workflows/
+│       └── deploy.yml         # CI/CD: auto-deploy to GitHub Pages
+└── .gitignore
+```
 
-1.  **Start developing.**
+### How It Works
 
-    Navigate into your new site’s directory and start it up.
+- **`hugo.toml`** — Site-wide settings: base URL, title, author, description, social links, and Goldmark markdown config.
+- **`data/homepage.yaml`** — All homepage content (bio text, experience entries, skill entries) is defined here as structured YAML data. Templates loop over this data to render cards. To update your bio or add a new job, edit this file.
+- **`layouts/`** — Hugo templates written in Go template syntax. `baseof.html` wraps every page. `index.html` renders the homepage. `single.html` renders blog posts.
+- **`layouts/partials/`** — Reusable HTML fragments. `card.html` renders a single experience/skill card. `mission.html` renders the hero section.
+- **`static/images/`** — Images served as-is at `/images/...`.
+- **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline (minification).
 
-    ```shell
-    cd my-default-starter/
-    gatsby develop
-    ```
+---
 
-1.  **Open the source code and start editing!**
+## Prerequisites
 
-    Your site is now running at `http://localhost:8000`!
+Install Hugo:
 
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
+```bash
+brew install hugo
+```
 
-    Open the `my-default-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+Verify:
 
-## 🧐 What's inside?
+```bash
+hugo version
+```
 
-A quick look at the top-level files and directories you'll see in a Gatsby project.
+---
 
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
+## Local Development
 
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
+Start the local development server with live reload:
 
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
+```bash
+hugo server -D
+```
 
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
+Your site will be available at **http://localhost:1313/**. Changes to templates, content, CSS, and data files are reflected instantly.
 
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
+### Useful flags
 
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
+| Flag | Description |
+|------|-------------|
+| `-D` | Include draft posts |
+| `--bind 0.0.0.0` | Expose to local network |
+| `--port 8080` | Use a different port |
 
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
+---
 
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
+## Building for Production
 
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
+```bash
+hugo --minify
+```
 
-9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
+Output is written to the `public/` directory.
 
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
+---
 
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
+## Adding a New Blog Post
 
-12. **`README.md`**: A text file containing useful reference information about your project.
+1. Create a new Markdown file:
 
-## 🎓 Learning Gatsby
+```bash
+hugo new posts/my-new-post.md
+```
 
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
+2. Edit the file in `content/posts/my-new-post.md`:
 
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
+```markdown
+---
+title: "My New Post"
+date: "2026-01-15"
+tags: ['topic1', 'topic2']
+draft: false
+---
 
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
+Your content here...
+```
 
-## 💫 Deploy
+3. Preview locally with `hugo server -D`.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-default)
+---
 
-<!-- AUTO-GENERATED-CONTENT:END -->
+## Editing Homepage Content
+
+All homepage content is in **`data/homepage.yaml`**:
+
+- **Bio** — Update `bio.header` and `bio.content`.
+- **Experience** — Add or modify entries under `experience:` (fields: `header`, `meta`, `logo`, `description`).
+- **Skills** — Add or modify entries under `skills:` (fields: `header`, `icon`, `description`, `link`).
+
+No template changes are needed to update content.
+
+---
+
+## Deployment
+
+### Automatic (GitHub Actions)
+
+Deployment is fully automated. On every push to the `master` branch, the GitHub Actions workflow (`.github/workflows/deploy.yml`):
+
+1. Checks out the code
+2. Installs Hugo
+3. Runs `hugo --minify`
+4. Deploys the `public/` output to GitHub Pages
+
+**Setup required (one-time):**
+
+1. Go to your repo **Settings → Pages**.
+2. Under **Source**, select **GitHub Actions**.
+
+### Manual
+
+If you prefer to deploy manually:
+
+```bash
+hugo --minify
+# Then copy the public/ directory to your hosting provider
+```
+
+---
+
+## License
+
+MIT
