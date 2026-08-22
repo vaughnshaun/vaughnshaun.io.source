@@ -1,0 +1,20 @@
+baseURL = "https://vaughnshaun.github.io/"
+locale = "en-US"
+title = "Shaun Vaughn"
+
+[params]
+  description = "Personal portfolio and blog of Shaun Vaughn, software engineer."
+  author = "Shaun Vaughn"
+  themeColor = "#0f7bc1"
+  email = "vaughnshaun@gmail.com"
+
+[params.social]
+  github = "https://github.com/VaughnShaun"
+  githubUsername = "VaughnShaun"
+  linkedin = "https://www.linkedin.com/in/ShaunVaughn"
+  linkedinUsername = "ShaunVaughn"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

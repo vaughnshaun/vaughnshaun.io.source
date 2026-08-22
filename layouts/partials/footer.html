@@ -1,0 +1,28 @@
+<div class="footer-wrapper">
+  <div class="footer-columns">
+    <div class="footer-col footer-col-left">
+      <ul class="contact-list">
+        <li>{{ .Site.Params.author }}</li>
+        <li>
+          <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+        </li>
+      </ul>
+    </div>
+    <div class="footer-col footer-col-right">
+      <ul class="social-media-list">
+        <li>
+          <i class="fa-brands fa-github fa-lg"></i>
+          <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener noreferrer">
+            <span class="username">{{ .Site.Params.social.githubUsername }}</span>
+          </a>
+        </li>
+        <li>
+          <i class="fa-brands fa-linkedin fa-lg"></i>
+          <a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener noreferrer">
+            <span class="username">{{ .Site.Params.social.linkedinUsername }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

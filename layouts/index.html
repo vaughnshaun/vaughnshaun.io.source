@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{/* Hero / Mission Section */}}
+  {{ partial "mission.html" (index hugo.Data "homepage").bio }}
+
+  {{/* Profile: Experience + Skills */}}
+  <div class="profile-container">
+    <div class="profile-section">
+      <h3>Experience</h3>
+      {{ range (index hugo.Data "homepage").experience }}
+        {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+    <div class="profile-section">
+      <h3>Skills</h3>
+      {{ range (index hugo.Data "homepage").skills }}
+        {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+{{ end }}
