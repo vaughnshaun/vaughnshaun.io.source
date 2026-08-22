@@ -2,7 +2,7 @@
 
 Personal portfolio and blog of Shaun Vaughn, built with [Hugo](https://gohugo.io/).
 
-Live site: [https://vaughnshaun.github.io](https://vaughnshaun.github.io)
+Live site: [https://shaunvaughn.com](https://shaunvaughn.com)
 
 ---
 
@@ -30,7 +30,10 @@ This is a Hugo static site with **no external theme dependencies**. All template
 │       ├── card.html          # Reusable card component (experience/skills)
 │       └── mission.html       # Hero/bio section
 ├── static/
+│   ├── CNAME                  # Preserve shaunvaughn.com in the published repository
 │   └── images/                # All static images
+├── scripts/
+│   └── assemble-sinhala.mjs   # Merge the validated private PWA bundle into public/
 ├── assets/
 │   └── css/
 │       └── main.css           # All styles
@@ -48,6 +51,8 @@ This is a Hugo static site with **no external theme dependencies**. All template
 - **`layouts/partials/`** — Reusable HTML fragments. `card.html` renders a single experience/skill card. `mission.html` renders the hero section.
 - **`static/images/`** — Images served as-is at `/images/...`.
 - **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline (minification).
+- **`content/sinhala.md`** — Public information and installation page for the Sinhala PWA.
+- **`scripts/assemble-sinhala.mjs`** — Adds the already validated app bundle beneath `public/sinhala/app/` after Hugo creates the landing page.
 
 ---
 
@@ -138,17 +143,39 @@ No template changes are needed to update content.
 
 ### Automatic (GitHub Actions)
 
-Deployment is fully automated. On every push to the `master` branch, the GitHub Actions workflow (`.github/workflows/deploy.yml`):
+Deployment is fully automated. The existing GitHub Actions workflow (`.github/workflows/deploy.yml`) runs for a `master` push, a manual request, or a validated `sinhala-updated` event from the private app repository. It remains the only workflow that publishes the site:
 
-1. Checks out the code
-2. Installs Hugo
-3. Runs `hugo --minify`
-4. Deploys the `public/` output to GitHub Pages
+1. Checks out this Hugo source and the requested revision of private `vaughnshaun/learn-sinhala-free`.
+2. Builds and validates the complete offline Sinhala bundle.
+3. Runs `hugo --minify`.
+4. Adds the app at `/sinhala/app/` while retaining the Hugo landing page at `/sinhala/`.
+5. Pushes the combined `public/` output to `vaughnshaun/vaughnshaun.github.io:master` with the existing deploy key.
 
 **Setup required (one-time):**
 
-1. Go to your repo **Settings → Pages**.
-2. Under **Source**, select **GitHub Actions**.
+1. Keep `DEPLOY_KEY` configured with write access to `vaughnshaun/vaughnshaun.github.io`.
+2. Add `SINHALA_REPO_TOKEN`, a fine-grained token with read-only Contents access to `vaughnshaun/learn-sinhala-free`.
+3. In the private app repository, add `SITE_DISPATCH_TOKEN`, a fine-grained token with Contents read/write access only to this source repository.
+
+The custom domain is generated into `public/CNAME` and the Hugo canonical base URL is `https://shaunvaughn.com/`.
+
+### Local combined build
+
+First build the app bundle from the sibling Sinhala repository:
+
+```bash
+cd /path/to/learn-sinhala
+npm run build:deploy
+```
+
+Then build and assemble the site from this repository:
+
+```bash
+hugo --minify
+node scripts/assemble-sinhala.mjs /path/to/learn-sinhala/.deploy/sinhala/app
+```
+
+The ignored `public/` directory will then match the structure published by Actions. For a manual release or rollback, run **Deploy Hugo Site to GitHub Pages** in Actions and enter a branch, tag, or commit SHA in `sinhala_ref`.
 
 ### Manual
 

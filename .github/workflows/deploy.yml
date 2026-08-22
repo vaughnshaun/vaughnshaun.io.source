@@ -4,20 +4,50 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
+    inputs:
+      sinhala_ref:
+        description: "Sinhala app branch, tag, or commit SHA"
+        required: false
+        default: "main"
+  repository_dispatch:
+    types:
+      - sinhala-updated
 
 permissions:
   contents: read
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      SINHALA_REF: ${{ github.event.client_payload.sha || github.event.inputs.sinhala_ref || 'main' }}
     steps:
-      - name: Checkout
+      - name: Checkout website source
         uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Checkout private Sinhala app
+        uses: actions/checkout@v4
+        with:
+          repository: vaughnshaun/learn-sinhala-free
+          ref: ${{ env.SINHALA_REF }}
+          token: ${{ secrets.SINHALA_REPO_TOKEN }}
+          path: sinhala
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build complete offline Sinhala bundle
+        working-directory: sinhala
+        run: npm run build:deploy
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
@@ -25,13 +55,17 @@ jobs:
           hugo-version: "latest"
           extended: true
 
-      - name: Build
+      - name: Build Hugo site
+        working-directory: site
         run: hugo --minify
+
+      - name: Add Sinhala app to Hugo output
+        run: node site/scripts/assemble-sinhala.mjs sinhala/.deploy/sinhala/app
 
       - name: Deploy to vaughnshaun.github.io
         uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.DEPLOY_KEY }}
           external_repository: vaughnshaun/vaughnshaun.github.io
-          publish_dir: ./public
+          publish_dir: ./site/public
           publish_branch: master
