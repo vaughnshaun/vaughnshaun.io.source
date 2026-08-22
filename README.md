@@ -21,7 +21,8 @@ This is a Hugo static site with **no external theme dependencies**. All template
 │   ├── _default/
 │   │   ├── baseof.html        # Base HTML shell (head, header, footer, scripts)
 │   │   ├── list.html          # Post listing page
-│   │   └── single.html        # Individual blog post
+│   │   ├── single.html        # Individual blog post
+│   │   └── sinhala.html       # Dedicated Sinhala landing-page wrapper
 │   ├── index.html             # Homepage
 │   └── partials/
 │       ├── head.html          # <head> — SEO meta, Open Graph, Twitter Card
@@ -48,10 +49,10 @@ This is a Hugo static site with **no external theme dependencies**. All template
 - **`hugo.toml`** — Site-wide settings: base URL, title, author, description, social links, and Goldmark markdown config.
 - **`data/homepage.yaml`** — All homepage content (bio text, experience entries, skill entries) is defined here as structured YAML data. Templates loop over this data to render cards. To update your bio or add a new job, edit this file.
 - **`layouts/`** — Hugo templates written in Go template syntax. `baseof.html` wraps every page. `index.html` renders the homepage. `single.html` renders blog posts.
-- **`layouts/partials/`** — Reusable HTML fragments. `card.html` renders a single experience/skill card. `mission.html` renders the hero section.
+- **`layouts/partials/`** — Reusable HTML fragments. `header.html` provides Home and Sinhala app navigation with an active-page state, `card.html` renders a single experience/skill card, and `mission.html` renders the homepage hero.
 - **`static/images/`** — Images served as-is at `/images/...`.
 - **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline (minification).
-- **`content/sinhala.md`** — Public information and installation page for the Sinhala PWA.
+- **`content/sinhala.md`** — Public information and installation page for the Sinhala PWA. Its primary action opens the standalone app in a new browser tab.
 - **`scripts/assemble-sinhala.mjs`** — Adds the already validated app bundle beneath `public/sinhala/app/` after Hugo creates the landing page.
 
 ---

@@ -4,7 +4,8 @@
       <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
     </h1>
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="{{ "/sinhala/" | relURL }}">Sinhala app</a>
+      <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="is-active" aria-current="page"{{ end }}>Home</a>
+      <a href="{{ "/sinhala/" | relURL }}"{{ if eq .RelPermalink "/sinhala/" }} class="is-active" aria-current="page"{{ end }}>Sinhala app</a>
     </nav>
   </div>
 </header>
