@@ -146,24 +146,27 @@ iframe { margin-bottom: 1.45rem; }
   position: fixed;
   width: 100%;
   z-index: 99;
-  padding-left: 20px;
   top: 0;
   left: 0;
   transition: top 0.3s;
 }
 
 .header-inner {
-  padding: 10px;
-  height: 55px;
+  display: flex;
+  min-height: 55px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 20px;
   max-width: 1400px;
   margin: auto;
 }
 
 .site-title {
   margin: 0;
-  float: left;
   color: #424242;
   font-size: 24px;
+  white-space: nowrap;
 }
 .site-title a {
   color: #424242;
@@ -174,9 +177,9 @@ iframe { margin-bottom: 1.45rem; }
 }
 
 .site-nav {
-  float: right;
-  height: 44px;
-  margin-top: -5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .site-nav a,
@@ -193,10 +196,15 @@ iframe { margin-bottom: 1.45rem; }
 }
 
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav a.is-active {
   color: #0b514d;
   background: rgba(15, 118, 110, 0.09);
   text-decoration: none;
+}
+
+.site-nav a.is-active {
+  box-shadow: inset 0 -2px #0f766e;
 }
 
 /* ----- Footer (replaces FooterContent.js) ----- */
@@ -445,20 +453,36 @@ iframe { margin-bottom: 1.45rem; }
 }
 
 /* ----- Sinhala PWA landing page ----- */
+.sinhala-page {
+  min-height: 100%;
+  padding: clamp(84px, 8vw, 112px) clamp(12px, 4vw, 44px) clamp(48px, 8vw, 96px);
+  background:
+    radial-gradient(circle at 8% 4%, rgba(15, 118, 110, 0.09), transparent 27rem),
+    radial-gradient(circle at 94% 24%, rgba(234, 179, 8, 0.1), transparent 24rem),
+    #f8f5ef;
+}
+
 .sinhala-landing {
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
 }
 
 .sinhala-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  overflow: hidden;
   padding: clamp(24px, 5vw, 52px);
   border: 1px solid rgba(15, 118, 110, 0.18);
-  border-radius: 12px;
+  border-radius: 24px;
   background:
-    linear-gradient(135deg, rgba(15, 118, 110, 0.12), transparent 55%),
-    linear-gradient(315deg, rgba(234, 179, 8, 0.14), transparent 48%),
+    linear-gradient(135deg, rgba(15, 118, 110, 0.14), transparent 56%),
+    linear-gradient(315deg, rgba(234, 179, 8, 0.16), transparent 50%),
     #fffdfa;
+  box-shadow: 0 28px 80px rgba(24, 33, 31, 0.11);
 }
 
 .sinhala-kicker {
@@ -470,18 +494,27 @@ iframe { margin-bottom: 1.45rem; }
   text-transform: uppercase;
 }
 
-.sinhala-hero h2 {
+.sinhala-hero h1 {
   max-width: 720px;
   margin-bottom: 18px;
   color: #18211f;
-  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-size: clamp(2.35rem, 6vw, 4.75rem);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
 .sinhala-lede {
   max-width: 720px;
   color: #4e5d59;
-  font-size: 1.08rem;
+  font-size: clamp(1rem, 1.8vw, 1.16rem);
   line-height: 1.65;
+}
+
+.sinhala-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
 }
 
 .sinhala-cta,
@@ -490,6 +523,7 @@ iframe { margin-bottom: 1.45rem; }
   min-height: 48px;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 12px 20px;
   border-radius: 7px;
   color: white;
@@ -505,25 +539,197 @@ iframe { margin-bottom: 1.45rem; }
   text-decoration: none;
 }
 
+.sinhala-text-link,
+.sinhala-text-link:visited {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 7px;
+  color: #0b514d;
+  font-weight: 800;
+}
+
+.sinhala-text-link:hover,
+.sinhala-text-link:focus-visible {
+  color: #18211f;
+  text-decoration: none;
+}
+
 .sinhala-ready-note {
   margin: 14px 0 0;
   color: #596965;
   font-size: 0.9rem;
 }
 
+.sinhala-preview {
+  position: relative;
+  padding: 12px;
+  border: 1px solid rgba(24, 33, 31, 0.1);
+  border-radius: 20px;
+  background: #18211f;
+  box-shadow: 0 26px 50px rgba(24, 33, 31, 0.22);
+  color: white;
+  transform: rotate(1.5deg);
+}
+
+.sinhala-preview::before {
+  position: absolute;
+  inset: -18px auto auto -22px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #eab308;
+  content: "";
+  opacity: 0.23;
+  z-index: -1;
+}
+
+.sinhala-preview-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 7px 12px;
+  color: #c8d5d1;
+  font-size: 0.73rem;
+}
+
+.sinhala-preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.13);
+}
+
+.sinhala-preview-card {
+  min-height: 286px;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 12px;
+  background: #fffdfa;
+  color: #18211f;
+}
+
+.sinhala-preview-label,
+.sinhala-preview-meta {
+  color: #68736f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sinhala-preview-script {
+  margin: 34px 0 10px;
+  color: #0b514d;
+  font-family: "Noto Sans Sinhala", "Iskoola Pota", sans-serif;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sinhala-preview-translation {
+  margin-bottom: 34px;
+  color: #4e5d59;
+}
+
+.sinhala-preview-progress {
+  height: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border-radius: 99px;
+  background: #e8e1d5;
+}
+
+.sinhala-preview-progress span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f766e, #eab308);
+}
+
+.sinhala-preview-meta {
+  margin: 0;
+}
+
+.sinhala-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 24px 0 clamp(48px, 8vw, 88px);
+  border: 1px solid #ded8cc;
+  border-radius: 14px;
+  background: #ded8cc;
+}
+
+.sinhala-highlights div {
+  display: grid;
+  gap: 2px;
+  padding: 18px 20px;
+  background: rgba(255, 253, 250, 0.96);
+}
+
+.sinhala-highlights strong {
+  color: #18211f;
+  font-size: 0.95rem;
+}
+
+.sinhala-highlights span {
+  color: #68736f;
+  font-size: 0.77rem;
+}
+
+.sinhala-section-heading {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.sinhala-section-heading h2 {
+  margin: 0;
+  color: #18211f;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  letter-spacing: -0.035em;
+}
+
 .sinhala-feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 28px 0;
+  gap: 18px;
+  margin: 0 0 clamp(48px, 8vw, 88px);
 }
 
 .sinhala-feature,
 .sinhala-install {
-  padding: 22px;
   border: 1px solid #e1ddd4;
-  border-radius: 9px;
+  border-radius: 16px;
   background: #fffdfa;
+}
+
+.sinhala-feature {
+  position: relative;
+  min-height: 230px;
+  padding: 28px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.sinhala-feature:hover {
+  box-shadow: 0 18px 44px rgba(24, 33, 31, 0.09);
+  transform: translateY(-3px);
+}
+
+.sinhala-feature-number {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  margin-bottom: 30px;
+  border-radius: 50%;
+  color: #0b514d;
+  background: rgba(15, 118, 110, 0.1);
+  font-size: 0.72rem;
+  font-weight: 900;
 }
 
 .sinhala-feature h3,
@@ -531,6 +737,11 @@ iframe { margin-bottom: 1.45rem; }
 .sinhala-install h3 {
   margin-bottom: 10px;
   color: #18211f;
+}
+
+.sinhala-feature h3,
+.sinhala-install h3 {
+  font-size: 1.25rem;
 }
 
 .sinhala-feature p,
@@ -544,6 +755,32 @@ iframe { margin-bottom: 1.45rem; }
   margin-left: 1.2rem;
 }
 
+.sinhala-install {
+  padding: clamp(24px, 5vw, 46px);
+}
+
+.sinhala-install-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sinhala-install-grid > section {
+  padding: 20px;
+  border: 1px solid #e8e1d5;
+  border-radius: 12px;
+  background: #f8f5ef;
+}
+
+.sinhala-install-label {
+  margin-bottom: 8px;
+  color: #0f766e !important;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
 .sinhala-privacy {
   margin-top: 18px;
   padding: 16px 18px;
@@ -553,11 +790,54 @@ iframe { margin-bottom: 1.45rem; }
 }
 
 @media (max-width: 640px) {
+  .header-inner {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+
+  .site-title {
+    font-size: 20px;
+  }
+
+  .site-nav {
+    gap: 0;
+  }
+
+  .site-nav a,
+  .site-nav a:visited {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+
   .post {
     padding-inline: 12px;
   }
 
+  .sinhala-page {
+    padding-top: 76px;
+  }
+
+  .sinhala-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .sinhala-hero h1 {
+    font-size: clamp(2.25rem, 13vw, 3.4rem);
+  }
+
+  .sinhala-preview {
+    transform: none;
+  }
+
+  .sinhala-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sinhala-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sinhala-install-grid {
     grid-template-columns: 1fr;
   }
 
@@ -569,6 +849,11 @@ iframe { margin-bottom: 1.45rem; }
 
   .sinhala-cta {
     width: 100%;
+  }
+
+  .sinhala-text-link {
+    width: 100%;
+    justify-content: center;
   }
 }
 
