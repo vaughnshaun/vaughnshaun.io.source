@@ -26,7 +26,7 @@ This is a Hugo static site with **no external theme dependencies**. All template
 │   ├── index.html             # Homepage
 │   └── partials/
 │       ├── head.html          # <head> — SEO meta, Open Graph, Twitter Card
-│       ├── header.html        # Fixed site header with hide-on-scroll
+│       ├── header.html        # Fixed site header with responsive navigation
 │       ├── footer.html        # Contact info and social links
 │       ├── card.html          # Reusable card component (experience/skills)
 │       └── mission.html       # Hero/bio section
@@ -49,7 +49,7 @@ This is a Hugo static site with **no external theme dependencies**. All template
 - **`hugo.toml`** — Site-wide settings: base URL, title, author, description, social links, and Goldmark markdown config.
 - **`data/homepage.yaml`** — All homepage content (bio text, experience entries, skill entries) is defined here as structured YAML data. Templates loop over this data to render cards. To update your bio or add a new job, edit this file.
 - **`layouts/`** — Hugo templates written in Go template syntax. `baseof.html` wraps every page. `index.html` renders the homepage. `single.html` renders blog posts.
-- **`layouts/partials/`** — Reusable HTML fragments. `header.html` provides Home and Sinhala app navigation with an active-page state, `card.html` renders a single experience/skill card, and `mission.html` renders the homepage hero.
+- **`layouts/partials/`** — Reusable HTML fragments. `header.html` provides an always-visible fixed header with Home and Sinhala app navigation, an active-page state, and a mobile hamburger menu, `card.html` renders a single experience/skill card, and `mission.html` renders the homepage hero.
 - **`static/images/`** — Images served as-is at `/images/...`.
 - **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline (minification).
 - **`content/sinhala.md`** — Public information and installation page for the Sinhala PWA. Its primary action opens the standalone app in a new browser tab.
