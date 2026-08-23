@@ -51,7 +51,7 @@ This is a Hugo static site with **no external theme dependencies**. All template
 - **`layouts/`** — Hugo templates written in Go template syntax. `baseof.html` wraps every page. `index.html` renders the homepage. `single.html` renders blog posts.
 - **`layouts/partials/`** — Reusable HTML fragments. `header.html` provides an always-visible fixed header with Home and Sinhala app navigation, an active-page state, and a mobile hamburger menu, `card.html` renders a single experience/skill card, and `mission.html` renders the homepage hero.
 - **`static/images/`** — Images served as-is at `/images/...`.
-- **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline (minification).
+- **`assets/css/main.css`** — All CSS in one file. Hugo processes it through its asset pipeline with minification and content-hashed cache busting.
 - **`content/sinhala.md`** — Public information and installation page for the Sinhala PWA. Its primary action opens the standalone app in a new browser tab.
 - **`scripts/assemble-sinhala.mjs`** — Adds the already validated app bundle beneath `public/sinhala/app/` after Hugo creates the landing page.
 
