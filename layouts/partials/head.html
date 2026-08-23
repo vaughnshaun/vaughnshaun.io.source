@@ -23,5 +23,5 @@
       crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <!-- Stylesheet -->
-{{ $css := resources.Get "css/main.css" | minify }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
